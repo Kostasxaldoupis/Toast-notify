@@ -31,9 +31,9 @@
   "author": "Kostas Xaldoupis",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/kostasxaldoupis/my-toast-lib.git"
+    "url": "git+https://github.com/Kostasxaldoupis/Toast-notify.git"
   },
-  "homepage": "https://github.com/kostasxaldoupis/my-toast-lib#readme",
+  "homepage": "https://github.com/Kostasxaldoupis/Toast-notify#readme",
   "devDependencies": {
     "jsdom": "^29.1.1",
     "tsup": "^9.0.0",
