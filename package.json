@@ -1,0 +1,43 @@
+{
+  "name": "@kostasxaldoupis/toast-notify",
+  "version": "1.0.0",
+  "description": "Simple, GitHub-dark-themed toast notifications. Zero dependencies, ~8KB, fully typed.",
+  "main": "dist/index.js",
+  "module": "dist/index.mjs",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "sideEffects": [
+    "dist/index.js",
+    "dist/index.mjs"
+  ],
+  "scripts": {
+    "build": "tsup src/index.ts --format cjs,esm --dts",
+    "dev": "tsup src/index.ts --format cjs,esm --dts --watch",
+    "test": "vitest run",
+    "test:watch": "vitest"
+  },
+  "keywords": [
+    "toast",
+    "notification",
+    "ui",
+    "notifications",
+    "snackbar",
+    "alert",
+    "github-dark"
+  ],
+  "license": "MIT",
+  "author": "Kostas Xaldoupis",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/kostasxaldoupis/my-toast-lib.git"
+  },
+  "homepage": "https://github.com/kostasxaldoupis/my-toast-lib#readme",
+  "devDependencies": {
+    "jsdom": "^29.1.1",
+    "tsup": "^9.0.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

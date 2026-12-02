@@ -1,0 +1,214 @@
+:root {
+  --toast-bg: #161b22;
+  --toast-border: #30363d;
+  --toast-text: #e6edf3;
+  --toast-muted: #8b949e;
+  --toast-hover: #21262d;
+}
+@media (prefers-color-scheme: light) {
+  :root {
+    --toast-bg: #ffffff;
+    --toast-border: #d0d7de;
+    --toast-text: #1f2328;
+    --toast-muted: #656d76;
+    --toast-hover: #f6f8fa;
+  }
+}
+
+.toast-container {
+  position: fixed;
+  z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  padding: 16px;
+  pointer-events: none;
+  max-height: 100vh;
+  overflow: hidden;
+}
+
+.toast-close svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Top positions stack downward, bottom positions stack upward */
+.toast-top-left {
+  top: 0;
+  left: 0;
+  align-items: flex-start;
+}
+.toast-top-center {
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+}
+.toast-top-right {
+  top: 0;
+  right: 0;
+  align-items: flex-end;
+}
+
+.toast-bottom-left {
+  bottom: 0;
+  left: 0;
+  align-items: flex-start;
+  flex-direction: column-reverse;
+}
+.toast-bottom-center {
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  align-items: center;
+  flex-direction: column-reverse;
+}
+.toast-bottom-right {
+  bottom: 0;
+  right: 0;
+  align-items: flex-end;
+  flex-direction: column-reverse;
+}
+
+/* Toast card */
+.toast {
+  pointer-events: auto;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  min-width: 280px;
+  max-width: 380px;
+  padding: 12px 14px;
+  border-radius: 8px;
+  background: #161b22;
+  border: 1px solid #30363d;
+  color: #e6edf3;
+  font-family:
+    -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  line-height: 1.4;
+  box-shadow: 0 8px 24px rgba(1, 4, 9, 0.5);
+  opacity: 0;
+  transition:
+    opacity 0.2s ease,
+    transform 0.2s ease;
+}
+
+/* Enter animation direction depends on top vs bottom */
+.toast-top-left .toast,
+.toast-top-center .toast,
+.toast-top-right .toast {
+  transform: translateY(-8px) scale(0.98);
+}
+.toast-bottom-left .toast,
+.toast-bottom-center .toast,
+.toast-bottom-right .toast {
+  transform: translateY(8px) scale(0.98);
+}
+.toast-visible {
+  opacity: 1;
+  transform: translateY(0) scale(1) !important;
+}
+
+/* Left accent border per type */
+.toast-info {
+  border-left: 3px solid #1f6feb;
+}
+.toast-success {
+  border-left: 3px solid #3fb950;
+}
+.toast-error {
+  border-left: 3px solid #f85149;
+}
+.toast-warning {
+  border-left: 3px solid #d29922;
+}
+
+/* Icon */
+.toast-icon {
+  flex-shrink: 0;
+  width: 16px;
+  height: 16px;
+  margin-top: 2px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.toast-info .toast-icon {
+  color: #1f6feb;
+}
+.toast-success .toast-icon {
+  color: #3fb950;
+}
+.toast-error .toast-icon {
+  color: #f85149;
+}
+.toast-warning .toast-icon {
+  color: #d29922;
+}
+.toast-icon svg {
+  width: 100%;
+  height: 100%;
+}
+
+/* Message */
+.toast-message {
+  flex: 1;
+  word-break: break-word;
+}
+
+/* Close button */
+.toast-close {
+  flex-shrink: 0;
+  background: transparent;
+  border: none;
+  color: #8b949e;
+  cursor: pointer;
+  padding: 0;
+  width: 16px;
+  height: 16px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 4px;
+  transition:
+    color 0.15s,
+    background 0.15s;
+}
+.toast-close:hover {
+  color: #e6edf3;
+  background: #21262d;
+}
+
+/* Responsive: on narrow screens, center everything */
+@media (max-width: 480px) {
+  .toast-top-left,
+  .toast-top-right,
+  .toast-bottom-left,
+  .toast-bottom-right {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    align-items: center;
+  }
+  .toast {
+    min-width: 0;
+    width: calc(100vw - 32px);
+    max-width: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toast,
+  .toast-close {
+    transition: opacity 0.2s ease;
+  }
+  .toast-top-left .toast,
+  .toast-top-center .toast,
+  .toast-top-right .toast,
+  .toast-bottom-left .toast,
+  .toast-bottom-center .toast,
+  .toast-bottom-right .toast {
+    transform: none;
+  }
+}
